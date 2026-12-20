@@ -1,0 +1,17 @@
+
+[
+  {
+    "title": "Example Action Movie",
+    "category": "Action Movies",
+    "description": "Action movie description.",
+    "poster": "https://placehold.co/300x400?text=Action",
+    "download": "https://example.com/authorized-movie-download"
+  },
+  {
+    "title": "Example Horror Movie",
+    "category": "Horror Movies",
+    "description": "Horror movie description.",
+    "poster": "https://placehold.co/300x400?text=Horror",
+    "download": "https://example.com/authorized-horror-download"
+  }
+]
