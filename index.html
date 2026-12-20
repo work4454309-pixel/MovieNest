@@ -4,32 +4,43 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CineGlow - Latest Movies</title>
+<title>MovieNest - Movies & Web Series</title>
+<meta name="description" content="Discover movies and web series on MovieNest.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
-  <h1>CineGlow</h1>
-  <p>Movies & Web Series</p>
+  <h1>MovieNest</h1>
+  <p>MOVIES • WEB SERIES • ENTERTAINMENT</p>
 </header>
 
 <div class="search">
-  <input type="text" id="search"
-  placeholder="Search movies...">
+  <input id="search" type="search"
+    placeholder="Search movies..." oninput="searchMovies()">
   <button onclick="searchMovies()">Search</button>
 </div>
 
 <div class="notice">
-  ⚠ Welcome to CineGlow - Latest Movies
+  ⚠ Welcome to MovieNest - Latest Movies & Web Series
 </div>
 
 <h3 class="section">🔥 Trending Movies & Web Series 🔥</h3>
-<div id="trending"></div>
+<div id="trending" class="movie-list">
+  Loading movies...
+</div>
 
 <h3 class="section">🔥 Latest Movies 🔥</h3>
-<div id="movies"></div>
+<div id="movies" class="movie-list">
+  Loading movies...
+</div>
+
+<footer>
+  <p>© 2026 MovieNest. All Rights Reserved.</p>
+  <p>Only movies authorized for distribution are available.</p>
+</footer>
 
 <script src="script.js"></script>
 </body>
 </html>
+
