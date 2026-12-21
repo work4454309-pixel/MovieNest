@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MovieNest Admin</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+body{font-family:Arial;background:#101827;color:white;padding:25px}
+main{max-width:500px;margin:40px auto;background:#1e293b;padding:25px;border-radius:12px}
+input,textarea{width:100%;padding:12px;margin:9px 0;box-sizing:border-box;border-radius:6px;border:0}
+button{padding:12px;background:#16a34a;color:white;border:0;border-radius:6px;cursor:pointer}
+.movie{padding:12px;border-bottom:1px solid #555}
+</style>
+</head>
+<body>
+<main>
+<h1>MovieNest Admin</h1>
+
+<div id="loginBox">
+<h2>Admin Login</h2>
+<input id="email" type="email" placeholder="Admin email">
+<input id="password" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+</div>
+
+<div id="dashboard" hidden>
+<h2>Publish Movie</h2>
+<input id="title" placeholder="Movie title">
+<input id="category" placeholder="Movie category">
+<input id="poster" placeholder="Poster image URL">
+<input id="download" placeholder="Download URL">
+<textarea id="description" placeholder="Movie description"></textarea>
+<button onclick="publishMovie()">Publish Movie</button>
+<button onclick="logout()">Logout</button>
+<p id="status"></p>
+<h2>Manage Movies</h2>
+<div id="movieList"></div>
+</div>
+</main>
+<script src="admin.js"></script>
+<script>
+async function startAdmin(){
+ const {data:{user}}=await db.auth.getUser();
+ if(user && await isAdmin()){
+  loginBox.hidden=true;
+  dashboard.hidden=false;
+  loadAdminMovies();
+ }
+}
+startAdmin();
+</script>
+</body>
+</html>
