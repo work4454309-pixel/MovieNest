@@ -1,6 +1,6 @@
 
 const SUPABASE_URL = "https://yxmmjggykmujydfnpzbj.supabase.co";
-const SUPABASE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+const SUPABASE_KEY = "sb_publishable_ncEPRG3M8V6kkOBC1o6f4g_Ozm0Q903";
 
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -14,9 +14,7 @@ async function isAdmin() {
     .eq("user_id", user.id)
     .maybeSingle();
 
-  return !!data;
-}
-
+  return !
 async function login() {
   const email = document.getElementById("email").value;
   const password = document.getElementById("password").value;
